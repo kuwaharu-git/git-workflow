@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHubの作業フロー</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>GitHubの作業フロー</h1>
+    </header>
+    <main>
+        <section id="flow">
+            <h2>手順一覧</h2>
+            <p class="section-lead">実際の作業に沿って、Issueの作成からマージまでの流れを追っていきましょう。</p>
+            <div class="flow-content">
+                <div class="flow-left">
+                    <ol>
+                        <li id="step1" data-step="1" role="button" tabindex="0">GitHub Issueの作成</li>
+                        <li id="step2" data-step="2" role="button" tabindex="0">Issueを元にブランチを作成</li>
+                        <li id="step3" data-step="3" role="button" tabindex="0">ブランチで作業</li>
+                        <li id="step4" data-step="4" role="button" tabindex="0">コミット</li>
+                        <li id="step5" data-step="5" role="button" tabindex="0">Push</li>
+                        <li id="step6" data-step="6" role="button" tabindex="0">マージリクエストの作成</li>
+                        <li id="step7" data-step="7" role="button" tabindex="0">レビュー</li>
+                        <li id="step8" data-step="8" role="button" tabindex="0">マージ</li>
+                    </ol>
+                </div>
+                <div class="flow-right">
+                    <aside id="step-detail" aria-live="polite">
+                        <h3 id="detail-title">現在のステップ</h3>
+                        <p class="detail-step" id="detail-step">&nbsp;</p>
+                        <p class="detail-location" id="detail-location">&nbsp;</p>
+                        <p class="detail-responsible" id="detail-responsible">&nbsp;</p>
+                        <p class="detail-desc" id="detail-description">手順を選択すると詳細が表示されます。</p>
+                    </aside>
+                    <div class="diagram-card">
+                        <h3 class="diagram-title">ローカルとリモートの流れ</h3>
+                        <p class="diagram-lead">ローカル開発環境とGitHub（リモートリポジトリ）のどちらで操作するかがひと目で分かります。クリックすると手順と同期してハイライトされます。</p>
+                        <figure class="diagram-wrapper" aria-labelledby="diagram-title">
+                            <svg viewBox="0 0 1000 420" role="img" aria-labelledby="diagram-title diagram-desc">
+                                <title id="diagram-title">GitHubワークフローのローカル・リモート図</title>
+                                <desc id="diagram-desc">上段にGitHub（リモートリポジトリ）、下段にローカルリポジトリを配置し、それぞれで行う操作を時系列で示した図。</desc>
+                                <defs>
+                                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse">
+                                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#666" />
+                                    </marker>
+                                </defs>
+
+                                <rect class="diagram-lane remote" x="100" y="60" width="800" height="150" rx="18" />
+                                <rect class="diagram-lane local" x="100" y="230" width="800" height="150" rx="18" />
+
+                                <text class="lane-label remote" x="500" y="95">GitHub（リモートリポジトリ）</text>
+                                <text class="lane-label local" x="500" y="265">ローカルリポジトリ（開発環境）</text>
+
+                                <line class="timeline remote-main" x1="160" y1="130" x2="860" y2="130" />
+                                <line class="timeline remote-feature" x1="260" y1="190" x2="820" y2="190" />
+                                <line class="timeline local" x1="160" y1="320" x2="560" y2="320" />
+
+                                <line class="connector branch" x1="260" y1="130" x2="260" y2="190" marker-end="url(#arrow)" />
+                                <polyline class="connector handoff" points="260,190 360,320" marker-end="url(#arrow)" />
+                                <polyline class="connector push" points="560,320 620,260 620,190" marker-end="url(#arrow)" />
+                                <polyline class="connector merge" points="820,190 860,150 860,130" marker-end="url(#arrow)" />
+
+                                <text class="branch-label main" x="190" y="118">main（リモート）</text>
+                                <text class="branch-label feature" x="420" y="178">featureブランチ（リモート）</text>
+                                <text class="branch-label local" x="360" y="308">featureブランチ（ローカル）</text>
+
+                                <g class="diagram-node" data-step="1" transform="translate(180,130)" role="button" tabindex="0" aria-label="GitHub Issueの作成 (リモート)">
+                                    <circle r="26" cx="0" cy="0" />
+                                    <text class="node-label" x="0" y="46">Issue<tspan x="0" dy="18">作成</tspan></text>
+                                </g>
+
+                                <g class="diagram-node" data-step="2" transform="translate(260,190)" role="button" tabindex="0" aria-label="Issueを元にブランチを作成 (リモート)">
+                                    <circle r="26" cx="0" cy="0" />
+                                    <text class="node-label" x="0" y="46">ブランチ<tspan x="0" dy="18">作成</tspan></text>
+                                </g>
+
+                                <g class="diagram-node" data-step="3" transform="translate(360,320)" role="button" tabindex="0" aria-label="ブランチで作業 (ローカル)">
+                                    <circle r="26" cx="0" cy="0" />
+                                    <text class="node-label" x="0" y="46">作業<tspan x="0" dy="18">実装</tspan></text>
+                                </g>
+
+                                <g class="diagram-node" data-step="4" transform="translate(460,320)" role="button" tabindex="0" aria-label="コミット (ローカル)">
+                                    <circle r="26" cx="0" cy="0" />
+                                    <text class="node-label" x="0" y="46">コミット<tspan x="0" dy="18">記録</tspan></text>
+                                </g>
+
+                                <g class="diagram-node" data-step="5" transform="translate(560,320)" role="button" tabindex="0" aria-label="Push (ローカルからリモートへ)">
+                                    <circle r="26" cx="0" cy="0" />
+                                    <text class="node-label" x="0" y="-62">リモートへ<tspan x="0" dy="18">Push</tspan></text>
+                                </g>
+
+                                <g class="diagram-node" data-step="6" transform="translate(700,190)" role="button" tabindex="0" aria-label="マージリクエストの作成 (リモート)">
+                                    <circle r="26" cx="0" cy="0" />
+                                    <text class="node-label" x="0" y="46">マージ<tspan x="0" dy="18">リクエスト</tspan></text>
+                                </g>
+
+                                <g class="diagram-node" data-step="7" transform="translate(780,190)" role="button" tabindex="0" aria-label="レビュー (リモート)">
+                                    <circle r="26" cx="0" cy="0" />
+                                    <text class="node-label" x="0" y="46">レビュー<tspan x="0" dy="18">確認</tspan></text>
+                                </g>
+
+                                <g class="diagram-node" data-step="8" transform="translate(860,130)" role="button" tabindex="0" aria-label="マージ (リモート)">
+                                    <circle r="26" cx="0" cy="0" />
+                                    <text class="node-label" x="0" y="46">メインへ<tspan x="0" dy="18">マージ</tspan></text>
+                                </g>
+                            </svg>
+                            <figcaption>上段がGitHub（リモート）、下段がローカル環境です。ブランチはGitHub上でメインから分岐し、ローカルへ渡されて作業・コミットされ、Pushを経て再びリモートへ戻ってマージされる流れを表しています。</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="roles">
+            <h2>役割と担当範囲</h2>
+            <p class="section-lead">各メンバーがどの段階を担当するのかを整理しています。</p>
+            <div class="roles-grid" role="list">
+                <article class="person-card" data-actor="A" role="listitem">
+                    <header>
+                        <span class="avatar" aria-hidden="true">A</span>
+                        <h3>開発者 Aさん</h3>
+                    </header>
+                    <ul>
+                        <li>Issueに基づいて作業ブランチを作成</li>
+                        <li>ローカルで実装・テストを実施</li>
+                        <li>コミットをまとめてリモートへPush</li>
+                        <li>マージリクエストを作成し、レビュー対応</li>
+                    </ul>
+                </article>
+                <article class="person-card" data-actor="B" role="listitem">
+                    <header>
+                        <span class="avatar" aria-hidden="true">B</span>
+                        <h3>レビュワー Bさん</h3>
+                    </header>
+                    <ul>
+                        <li>マージリクエストの内容を確認</li>
+                        <li>指摘や改善要望をコメント</li>
+                        <li>品質・仕様の観点から承認判断</li>
+                    </ul>
+                </article>
+                <article class="person-card" data-actor="C" role="listitem">
+                    <header>
+                        <span class="avatar" aria-hidden="true">C</span>
+                        <h3>レビュワー Cさん</h3>
+                    </header>
+                    <ul>
+                        <li>Bさんと分担してレビューを実施</li>
+                        <li>安全性・影響範囲をチェック</li>
+                        <li>承認後はAさんのマージを補佐</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
