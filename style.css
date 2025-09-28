@@ -54,6 +54,109 @@ h2 {
     gap: 1.5rem;
 }
 
+ol {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+ol li {
+    counter-increment: step;
+    padding: 1rem 1.25rem 1rem 3.5rem;
+    background: #fff;
+    border: 1px solid #d7dcf5;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+ol li::before {
+    content: counter(step);
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: #4f6bed;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    box-shadow: 0 6px 12px rgba(79, 107, 237, 0.25);
+}
+
+ol li .step-label {
+    font-weight: 600;
+    color: #1b2559;
+}
+
+ol li .step-action-hint {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: #4f6bed;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+ol li .step-action-hint svg {
+    width: 14px;
+    height: 14px;
+}
+
+ol li:hover .step-action-hint,
+ol li:focus .step-action-hint,
+ol li.active .step-action-hint {
+    opacity: 1;
+}
+
+ol li:hover {
+    border-color: #5b80ff;
+    box-shadow: 0 8px 20px rgba(58, 92, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+ol li.active {
+    border-color: #3c5bff;
+    background: linear-gradient(135deg, #e8edff 0%, #f7f9ff 100%);
+    box-shadow: 0 8px 22px rgba(60, 91, 255, 0.22);
+}
+
+ol li.active::before {
+    background: #3c5bff;
+}
+
+ol li.completed {
+    border-color: #5fce76;
+    background: linear-gradient(135deg, #f0fff4 0%, #ffffff 100%);
+}
+
+ol li.completed::before {
+    background: #28a745;
+    box-shadow: 0 6px 12px rgba(40, 167, 69, 0.25);
+}
+
+ol li:focus {
+    outline: none;
+}
+
+ol li:focus-visible {
+    box-shadow: 0 0 0 4px rgba(79, 107, 237, 0.25);
+}
+
 #step-detail {
     background: linear-gradient(160deg, #ffffff 0%, #f0f6ff 100%);
     border: 1px solid #cfe0ff;
@@ -257,59 +360,6 @@ h2 {
     fill: #e6ffe6;
 }
 
-
-.person-badge {
-    pointer-events: none;
-    opacity: 0.25;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.person-badge.active {
-    opacity: 1;
-    transform: scale(1.1);
-}
-
-.person-badge circle {
-    fill: #fff;
-    stroke: #555;
-    stroke-width: 2;
-}
-
-.person-badge.active circle {
-    stroke-width: 3;
-}
-
-.person-badge[data-actor="A"] circle {
-    stroke: #1a8fe3;
-}
-
-.person-badge[data-actor="B"] circle {
-    stroke: #7b1fa2;
-}
-
-.person-badge[data-actor="C"] circle {
-    stroke: #ff6f00;
-}
-
-.person-badge[data-actor="A"].active circle {
-    fill: #e3f2fd;
-}
-
-.person-badge[data-actor="B"].active circle {
-    fill: #f3e5f5;
-}
-
-.person-badge[data-actor="C"].active circle {
-    fill: #fff3e0;
-}
-
-.person-badge text {
-    fill: #333;
-    font-weight: 700;
-    font-size: 0.95rem;
-    text-anchor: middle;
-}
-
 #roles {
     background: #fff;
     border: 1px solid #e0e0e0;
@@ -401,11 +451,11 @@ figcaption {
     }
 
     ol li {
-        padding: 0.75rem;
+        padding: 0.85rem 1rem 0.85rem 3rem;
     }
 
     ol li::before {
-        left: -2rem;
+        left: 0.9rem;
     }
 
     .diagram-card {
